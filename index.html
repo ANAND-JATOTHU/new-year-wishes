@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Immersive Happy New Year 2026 Celebration - Experience the future">
+    <title>Happy New Year 2026 🎊</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop>
+        <!-- Primary track - Perfect for New Year! -->
+        <source src="New Year - Bad Snacks.mp3" type="audio/mpeg">
+        <!-- Fallback track -->
+        <source src="Rainy Sundays - The 126ers.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <h2 class="preloader-title">Loading 2026</h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+        </div>
+        <canvas id="preloaderCanvas"></canvas>
+    </div>
+
+    <!-- Audio Control -->
+    <button id="audioToggle" class="audio-toggle" aria-label="Toggle Audio">
+        <svg class="audio-icon unmuted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="audio-icon muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <!-- Three.js Background Canvas -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Mouse Trail Canvas -->
+    <canvas id="trailCanvas"></canvas>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title liquid-metal" data-text="2026">2026</h1>
+            <p class="hero-subtitle">Step Into The Future</p>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown" class="countdown-section">
+        <div class="countdown-container">
+            <h2 class="countdown-title">Next New Year In</h2>
+            <div class="countdown-grid">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">000</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section id="messages" class="messages-section">
+        <div class="messages-container">
+            <div class="wish-card" data-tilt>
+                <div class="card-glow"></div>
+                <h3 class="card-title">New Beginnings</h3>
+                <p class="card-text">Embrace fresh opportunities and endless possibilities</p>
+            </div>
+            <div class="wish-card" data-tilt>
+                <div class="card-glow"></div>
+                <h3 class="card-title">New Adventures</h3>
+                <p class="card-text">Explore uncharted territories and create memories</p>
+            </div>
+            <div class="wish-card" data-tilt>
+                <div class="card-glow"></div>
+                <h3 class="card-title">New Dreams</h3>
+                <p class="card-text">Manifest your vision and achieve the extraordinary</p>
+            </div>
+        </div>
+        <p class="fireworks-hint">✨ Click anywhere to launch fireworks! ✨</p>
+    </section>
+
+    <!-- Resolution Generator Section -->
+    <section id="resolutionGenerator" class="resolution-generator-section">
+        <div class="resolution-container">
+            <h2 class="resolution-title">🎯 What's Your 2026 Resolution?</h2>
+            <p class="resolution-subtitle">Share your goals and get personalized motivation!</p>
+            
+            <form id="resolutionForm" class="resolution-form">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="resolutionInput" 
+                        class="resolution-input" 
+                        placeholder="I want to..."
+                        rows="3"
+                        maxlength="200"
+                        required
+                    ></textarea>
+                    <div class="input-glow"></div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span>Get Motivation ⚡</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </form>
+            
+            <div id="motivationDisplay" class="motivation-display"></div>
+        </div>
+    </section>
+
+    <!-- Wish Generator Section -->
+    <section id="wishGenerator" class="wish-generator-section">
+        <div class="generator-container">
+            <h2 class="generator-title">Make Your Wish</h2>
+            
+            <!-- Random Wishes Display -->
+            <div class="random-wishes">
+                <h3 class="random-wish-title">✨ Wishes for 2026</h3>
+                <p class="random-wish-text" id="randomWishText">Loading inspiring wishes...</p>
+                <button type="button" class="refresh-btn" id="refreshWish">
+                    <span>🔄 New Wish</span>
+                </button>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <form id="wishForm" class="wish-form">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="nameInput" 
+                        class="name-input" 
+                        placeholder="Enter your name..."
+                        maxlength="20"
+                        required
+                    >
+                    <div class="input-glow"></div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span>Generate Personal Wish</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </form>
+        </div>
+        <div id="wishDisplay" class="wish-display"></div>
+    </section>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>

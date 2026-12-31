@@ -3,7 +3,6 @@ export type HouseId = 'gryffindor' | 'ravenclaw' | 'hufflepuff' | 'slytherin';
 export interface HogwartsHouse {
   id: HouseId;
   name: string;
-  founder: string;
   element: string;
   primaryColor: string;
   accentColor: string;
@@ -17,335 +16,224 @@ export const HOGWARTS_HOUSES: Record<HouseId, HogwartsHouse> = {
   gryffindor: {
     id: 'gryffindor',
     name: 'Gryffindor',
-    founder: 'Godric Gryffindor',
     element: 'Fire',
-    primaryColor: '#8b1e1e',
-    accentColor: '#f5c451',
-    glowHex: 0xff5a36,
+    primaryColor: '#7f1d1d',
+    accentColor: '#f6c453',
+    glowHex: 0xf6c453,
     motto: 'Where dwell the brave at heart',
     traits: ['Courage', 'Daring', 'Chivalry'],
     newYearBlessing:
-      'May 2027 ignite your boldest ambitions—step into every challenge with lionhearted courage and turn fear into triumph.',
+      'May 2027 ignite your boldest ambitions — step into every new chapter with lionhearted courage, steady grace, and unforgettable triumphs.',
   },
   ravenclaw: {
     id: 'ravenclaw',
     name: 'Ravenclaw',
-    founder: 'Rowena Ravenclaw',
     element: 'Air',
-    primaryColor: '#1a3a6e',
+    primaryColor: '#1e3a8a',
     accentColor: '#7dd3fc',
-    glowHex: 0x60a5fa,
+    glowHex: 0x7dd3fc,
     motto: 'Wit beyond measure is man’s greatest treasure',
     traits: ['Wisdom', 'Curiosity', 'Originality'],
     newYearBlessing:
-      'May 2027 reward your restless curiosity with breakthroughs, deep mastery, and ideas that light up the sky like starlight.',
+      'May 2027 reward your curious spirit with radiant breakthroughs, deep mastery, and moments of clarity bright as starlight over the tower.',
   },
   hufflepuff: {
     id: 'hufflepuff',
     name: 'Hufflepuff',
-    founder: 'Helga Hufflepuff',
     element: 'Earth',
-    primaryColor: '#b5891b',
+    primaryColor: '#a16207',
     accentColor: '#fde68a',
     glowHex: 0xfbbf24,
-    motto: 'Those patient Hufflepuffs are true and unafraid of toil',
+    motto: 'Patient, loyal, and unafraid of toil',
     traits: ['Loyalty', 'Kindness', 'Dedication'],
     newYearBlessing:
-      'May 2027 surround you with steadfast friends, peaceful mornings, and the quiet magic of steady, meaningful progress.',
+      'May 2027 surround your home with steadfast friends, warm hearths, quiet peace, and the lasting joy that steady hearts always earn.',
   },
   slytherin: {
     id: 'slytherin',
     name: 'Slytherin',
-    founder: 'Salazar Slytherin',
     element: 'Water',
     primaryColor: '#14532d',
     accentColor: '#6ee7b7',
     glowHex: 0x34d399,
-    motto: 'Those cunning folks use any means to achieve their ends',
-    traits: ['Ambition', 'Resourcefulness', 'Leadership'],
+    motto: 'Ambition sharpened into destiny',
+    traits: ['Ambition', 'Vision', 'Leadership'],
     newYearBlessing:
-      'May 2027 sharpen your vision into unstoppable momentum—every calculated move opening doors to greatness.',
+      'May 2027 sharpen your vision into unstoppable momentum — every bold choice opening grand doors to excellence and lasting legacy.',
   },
 };
 
 export interface WishCardItem {
   title: string;
   text: string;
-  spell: string;
+  blessing: string;
 }
 
 export const WISH_CARD_PILLARS: Record<'beginnings' | 'adventures' | 'dreams', WishCardItem[]> = {
   beginnings: [
-    {
-      title: 'Fawkes’ Renewal',
-      text: 'Rise from every setback of the past year brighter, wiser, and unshakeable in 2027.',
-      spell: 'Renovatio',
-    },
-    {
-      title: 'First Light at Hogwarts',
-      text: 'Every sunrise in 2027 is an unwritten parchment waiting for your finest ink.',
-      spell: 'Lumos Maxima',
-    },
-    {
-      title: 'The Clean Parchment',
-      text: 'Close old chapters with grace and step boldly into a year of fresh alliances and wins.',
-      spell: 'Evanesco',
-    },
-    {
-      title: 'Platform 9¾ Courage',
-      text: 'Run straight at the barrier of doubt—magic waits on the other side.',
-      spell: 'Alohomora',
-    },
-    {
-      title: 'Dawn of the Phoenix',
-      text: 'Let resilience be your signature spell as you build a stronger, calmer 2027.',
-      spell: 'Incendio',
-    },
-    {
-      title: 'A New Marauder’s Map',
-      text: 'Every closed door this year only redirects you to a secret passage meant for you.',
-      spell: 'Revelio',
-    },
-    {
-      title: 'Awaken Your Craft',
-      text: 'Refresh your spirit, sharpen your wand, and trust the quiet power of daily discipline.',
-      spell: 'Reparo',
-    },
-    {
-      title: 'Starlight Beginnings',
-      text: 'Begin 2027 with wonder in your eyes and a heart ready for extraordinary luck.',
-      spell: 'Expecto Patronum',
-    },
-    {
-      title: 'The Sorting Moment',
-      text: 'Choose growth over comfort—your greatest house of achievements awaits.',
-      spell: 'Ascendio',
-    },
-    {
-      title: 'Fresh Horizons',
-      text: 'Leave yesterday’s weight behind and carry only wisdom into the new year.',
-      spell: 'Wingardium Leviosa',
-    },
-    {
-      title: 'Midnight Reset',
-      text: 'As the clocktower strikes twelve, claim peace, clarity, and renewed purpose.',
-      spell: 'Tempus',
-    },
-    {
-      title: 'Spark of Creation',
-      text: 'Turn small daily habits into spells that compound into life-changing results.',
-      spell: 'Geminio',
-    },
-    {
-      title: 'Uncharted Corridors',
-      text: 'Discover talents you haven’t even unlocked yet in the twelve months ahead.',
-      spell: 'Aparecium',
-    },
-    {
-      title: 'Pure Intentions',
-      text: 'Root your 2027 goals in joy, curiosity, and generosity—and watch them multiply.',
-      spell: 'Aguamenti',
-    },
-    {
-      title: 'Grand Opening',
-      text: 'Unlock doors to opportunities that once felt locked behind ancient stone.',
-      spell: 'Colloportus Break',
-    },
+    { title: 'Fawkes’ Renewal', text: 'Rise from every setback of the past year brighter, wiser, and unshakeable in 2027.', blessing: 'Renewal' },
+    { title: 'First Light at the Castle', text: 'Every sunrise in 2027 is a fresh parchment waiting for your finest ink.', blessing: 'Clarity' },
+    { title: 'The Clean Slate', text: 'Close old chapters with grace and step boldly into new alliances and peaceful mornings.', blessing: 'Grace' },
+    { title: 'Platform 9¾ Courage', text: 'Run straight through the barrier of hesitation — magic waits just on the other side.', blessing: 'Courage' },
+    { title: 'Dawn of the Phoenix', text: 'Let patience and resilience guide every habit you build across the year ahead.', blessing: 'Strength' },
+    { title: 'Secret Passages', text: 'Every closed door this year only steers you toward a warmer room meant for you.', blessing: 'Hope' },
+    { title: 'Mended & Stronger', text: 'Carry forward the wisdom of 2026 and leave every unnecessary weight behind.', blessing: 'Healing' },
+    { title: 'Starlight Beginnings', text: 'Open 2027 with wonder in your eyes and room for extraordinary kindness.', blessing: 'Wonder' },
+    { title: 'A Worthy Chapter', text: 'Choose steady growth over rush — your finest work is still ahead of you.', blessing: 'Patience' },
+    { title: 'Midnight Reset', text: 'As the clocktower chimes twelve, welcome calm focus and renewed purpose.', blessing: 'Peace' },
+    { title: 'Small Daily Sparks', text: 'Tiny consistent choices quietly turn into life-changing magic by December.', blessing: 'Discipline' },
+    { title: 'Uncharted Corridors', text: 'Discover strengths and talents you haven’t even unwrapped yet in 2027.', blessing: 'Discovery' },
+    { title: 'Open Windows', text: 'Let fresh air, laughter, and honest conversation fill every room you enter.', blessing: 'Joy' },
+    { title: 'Warmth of Home', text: 'Begin the year grounded in the people and rituals that steady your heart.', blessing: 'Love' },
+    { title: 'The Grand Opening', text: 'May doors you once thought bolted swing wide with welcoming light.', blessing: 'Fortune' },
   ],
   adventures: [
-    {
-      title: 'The Golden Snitch Chase',
-      text: 'Move swiftly when opportunity glimmers—2027 rewards those who dare to reach.',
-      spell: 'Accio Victory',
-    },
-    {
-      title: 'Beyond the Forbidden Forest',
-      text: 'Step outside your comfort zone; the rarest magic lives beyond familiar borders.',
-      spell: 'Apparate',
-    },
-    {
-      title: 'Knight Bus Escapades',
-      text: 'Embrace the unexpected detours—they become the stories you tell for a decade.',
-      spell: 'Mobilicorpus',
-    },
-    {
-      title: 'Triwizard Boldness',
-      text: 'Face every big goal with steady breath, sharp strategy, and fearless heart.',
-      spell: 'Protego',
-    },
-    {
-      title: 'Hogwarts Express',
-      text: 'Pack curiosity, leave hesitation at the station, and enjoy the scenic ride of 2027.',
-      spell: 'Locomotor',
-    },
-    {
-      title: 'Map of the Unseen',
-      text: 'Explore new cities, new skills, and new friendships with open-hearted wonder.',
-      spell: 'Point Me',
-    },
-    {
-      title: 'Weasleys’ Wildfire',
-      text: 'Break free from dull routines and paint your calendar with unforgettable moments.',
-      spell: 'Verdimillious',
-    },
-    {
-      title: 'Broomstick Horizons',
-      text: 'Rise above small noise and see the sweeping landscape of what’s possible.',
-      spell: 'Volare',
-    },
-    {
-      title: 'Treasure in Unexpected Rooms',
-      text: 'Seek adventure in everyday mornings, late-night builds, and spontaneous trips.',
-      spell: 'Specialis Revelio',
-    },
-    {
-      title: 'Uncharted Waters',
-      text: 'Navigate change with calm mastery and a sense of humor when waves rise.',
-      spell: 'Impervius',
-    },
-    {
-      title: 'Midnight Duels of Wit',
-      text: 'Collaborate with brilliant minds who challenge you to level up every week.',
-      spell: 'Expelliarmus',
-    },
-    {
-      title: 'Dragon-Hearted Quests',
-      text: 'Chase projects and experiences that set your soul ablaze with purpose.',
-      spell: 'Confringo',
-    },
-    {
-      title: 'The Room of Requirement',
-      text: 'Whatever you truly need to grow in 2027 will appear right when you are ready.',
-      spell: 'Portus',
-    },
-    {
-      title: 'Wandering Star',
-      text: 'Collect memories over things and courage over perfection all year long.',
-      spell: 'Lumos Solem',
-    },
-    {
-      title: 'Epic Chapters',
-      text: 'Make 2027 the year people ask how you pulled off so much magic.',
-      spell: 'Periculum',
-    },
+    { title: 'Chasing Golden Skies', text: 'Move boldly when rare opportunities glimmer — 2027 rewards those who reach.', blessing: 'Daring' },
+    { title: 'Beyond Familiar Borders', text: 'Step past the edge of routine; unforgettable memories live beyond the map.', blessing: 'Exploration' },
+    { title: 'Midnight Express', text: 'Pack curiosity, release fear, and savor the breathtaking journey of 2027.', blessing: 'Journey' },
+    { title: 'Brave Horizons', text: 'Meet every great challenge with steady breath, sharp wit, and open courage.', blessing: 'Bravery' },
+    { title: 'Unexpected Detours', text: 'Embrace the surprises — they often become your favorite stories years from now.', blessing: 'Spontaneity' },
+    { title: 'Lanterns in the Dark', text: 'Be the friend who brings light, laughter, and warmth to every table.', blessing: 'Friendship' },
+    { title: 'Wildfire Nights', text: 'Celebrate life’s milestones loudly and make ordinary weekends sparkle.', blessing: 'Celebration' },
+    { title: 'Above the Clouds', text: 'Rise above small distractions and take in the sweeping beauty of what’s possible.', blessing: 'Perspective' },
+    { title: 'Hidden Treasures', text: 'Spot beauty in quiet train rides, morning coffee, and late-night conversations.', blessing: 'Presence' },
+    { title: 'Steady Compass', text: 'Navigate change with calm mastery and a generous sense of humor.', blessing: 'Balance' },
+    { title: 'Brilliant Company', text: 'Walk alongside people who challenge your mind and guard your peace.', blessing: 'Alliance' },
+    { title: 'Dragon-Hearted Quests', text: 'Chase projects and travels that make you wake up eager for the day.', blessing: 'Passion' },
+    { title: 'The Right Moment', text: 'Everything you genuinely need to grow arrives right when your heart is ready.', blessing: 'Timing' },
+    { title: 'Stargazer’s Path', text: 'Collect honest memories over clutter and courage over perfection all year.', blessing: 'Freedom' },
+    { title: 'Stories Worth Telling', text: 'Make 2027 the chapter you still smile about around the fire ten winters from now.', blessing: 'Legacy' },
   ],
   dreams: [
-    {
-      title: 'Felix Felicis Fortune',
-      text: 'May luck meet your relentless preparation at every crossroads of 2027.',
-      spell: 'Fortuna Major',
-    },
-    {
-      title: 'The Mirror of Erised',
-      text: 'Don’t just admire your deepest dream—build the daily steps that make it real.',
-      spell: 'Expecto Future',
-    },
-    {
-      title: 'Astral Ambitions',
-      text: 'Aim for stars you once thought out of reach; your ceiling is higher than you know.',
-      spell: 'Arresto Momentum',
-    },
-    {
-      title: 'Alchemist’s Focus',
-      text: 'Transform raw imagination into shipped projects, thriving health, and lasting wealth.',
-      spell: 'Transfiguro',
-    },
-    {
-      title: 'Patronus of Joy',
-      text: 'Anchor your year in a memory so bright it keeps every shadow at bay.',
-      spell: 'Expecto Patronum',
-    },
-    {
-      title: 'Shatter the Glass Ceiling',
-      text: 'Redefine what’s possible for your career, your craft, and your peace of mind.',
-      spell: 'Reducto',
-    },
-    {
-      title: 'Milestones in Gold',
-      text: 'Celebrate every small win along the way—momentum is built one brick at a time.',
-      spell: 'Flagrate',
-    },
-    {
-      title: 'Order of Excellence',
-      text: 'Stay consistent when nobody is watching; that’s where real mastery is forged.',
-      spell: 'Finite',
-    },
-    {
-      title: 'Crystal Ball Clarity',
-      text: 'See the future you want with crystal precision and walk toward it daily.',
-      spell: 'Legilimens',
-    },
-    {
-      title: 'Triumphs Big & Small',
-      text: 'May every late night of effort bloom into proud, joyful celebration.',
-      spell: 'Orchideous',
-    },
-    {
-      title: 'Unstoppable Vision',
-      text: 'Protect your focus like a prized horcrux of time—spend it on what truly matters.',
-      spell: 'Salvio Hexia',
-    },
-    {
-      title: 'Boundless Possibilities',
-      text: 'Your 2027 potential is larger than every doubt you’ve ever entertained.',
-      spell: 'Engorgio',
-    },
-    {
-      title: 'Master of Your Craft',
-      text: 'Turn curiosity into skill, skill into impact, and impact into freedom.',
-      spell: 'Piertotum Locomotor',
-    },
-    {
-      title: 'Golden Legacy',
-      text: 'Build things this year that still make you smile five years from now.',
-      spell: 'Aeternum',
-    },
-    {
-      title: 'The Great Hall Toast',
-      text: 'Here’s to 365 days of magic, resilience, laughter, and dreams fulfilled.',
-      spell: 'Sonorus 2027',
-    },
+    { title: 'Liquid Gold Luck', text: 'May serendipity meet your quiet preparation at every crossroads of 2027.', blessing: 'Luck' },
+    { title: 'Built From Vision', text: 'Turn the dreams in your journal into real memories you can hold in your hands.', blessing: 'Achievement' },
+    { title: 'Astral Ambitions', text: 'Reach for stars you once thought distant — your horizon is wider than you know.', blessing: 'Ambition' },
+    { title: 'Alchemist’s Focus', text: 'Transform imagination into finished work, vibrant health, and lasting security.', blessing: 'Focus' },
+    { title: 'Patronus of Joy', text: 'Hold close one luminous memory bright enough to outshine every wintry evening.', blessing: 'Radiance' },
+    { title: 'New Heights', text: 'Redefine what is possible for your craft, your energy, and your happiness.', blessing: 'Breakthrough' },
+    { title: 'Milestones in Gold', text: 'Celebrate every small step forward — momentum grows from honoring progress.', blessing: 'Progress' },
+    { title: 'Quiet Mastery', text: 'Stay faithful to your craft when nobody is clapping; the applause always follows.', blessing: 'Mastery' },
+    { title: 'Clear Vision', text: 'See the life you are shaping with calm precision and walk toward it daily.', blessing: 'Purpose' },
+    { title: 'Blooming Efforts', text: 'May every late evening of effort blossom into proud, heartfelt triumph.', blessing: 'Harvest' },
+    { title: 'Guarded Time', text: 'Protect your attention like treasure — spend it on what lifts your soul.', blessing: 'Wisdom' },
+    { title: 'Boundless Promise', text: 'Your 2027 potential towers far above every old doubt.', blessing: 'Belief' },
+    { title: 'Crafted With Heart', text: 'Turn curiosity into skill, skill into generosity, and work into freedom.', blessing: 'Impact' },
+    { title: 'Golden Legacy', text: 'Create warmth, kindness, and achievements that outlast the calendar.', blessing: 'Endurance' },
+    { title: 'Midnight Toast', text: 'Raise a glass to 365 days of wonder, laughter, health, and dreams fulfilled.', blessing: 'Cheer' },
   ],
 };
 
-export type WishCategory = 'all' | 'courage' | 'wisdom' | 'prosperity' | 'magic' | 'gratitude';
+export type WishCategory =
+  | 'all'
+  | 'family'
+  | 'friends'
+  | 'love'
+  | 'career'
+  | 'peace'
+  | 'magical'
+  | 'toasts';
 
-export interface OwlWish {
+export const WISH_CATEGORIES: { id: WishCategory; label: string }[] = [
+  { id: 'all', label: 'All Wishes (70)' },
+  { id: 'family', label: 'Family & Home' },
+  { id: 'friends', label: 'Close Friends' },
+  { id: 'love', label: 'Love & Partner' },
+  { id: 'career', label: 'Career & Success' },
+  { id: 'peace', label: 'Wisdom & Peace' },
+  { id: 'magical', label: 'Wizarding & Magical' },
+  { id: 'toasts', label: 'Short Toasts' },
+];
+
+export interface LibraryWish {
+  id: string;
   text: string;
   category: Exclude<WishCategory, 'all'>;
 }
 
-export const OWL_POST_WISHES: OwlWish[] = [
-  { text: 'May 2027 unfold like your finest chapter yet—rich with quiet joy, bold wins, and Felix Felicis luck.', category: 'magic' },
-  { text: 'Wishing you Platform 9¾ courage to run straight through every barrier standing between you and your dreams.', category: 'courage' },
-  { text: 'May every morning of 2027 bring clarity of mind, warmth of heart, and the energy to build what matters.', category: 'wisdom' },
-  { text: 'Here’s to 365 days of turning wild ideas into real-world magic and proud milestones.', category: 'magic' },
-  { text: 'May your hard work compound quietly and burst into undeniable success like midnight fireworks over the Great Hall.', category: 'prosperity' },
-  { text: 'Wishing you a year where good health, deep focus, and genuine laughter never run short.', category: 'gratitude' },
-  { text: 'May 2027 surprise you with unexpected breakthroughs, loyal allies, and doors opening at just the right moment.', category: 'magic' },
-  { text: 'Like Fawkes rising from the embers, may you leave every past struggle behind and soar higher than ever.', category: 'courage' },
-  { text: 'Wishing you Ravenclaw clarity to learn fast, adapt wisely, and solve problems others walk past.', category: 'wisdom' },
-  { text: 'May your bank account, your skillset, and your peace of mind all grow steadily across all twelve months of 2027.', category: 'prosperity' },
-  { text: 'May you find magic in ordinary Tuesdays, courage in uncertain Fridays, and gratitude every Sunday night.', category: 'gratitude' },
-  { text: 'Here’s to shipping bold projects, catching your Golden Snitch opportunities, and celebrating every win!', category: 'courage' },
-  { text: 'May your home be warm, your circle be true, and your 2027 calendar be filled with moments worth remembering.', category: 'gratitude' },
-  { text: 'Wishing you the patience to master hard things and the boldness to share your work with the world.', category: 'wisdom' },
-  { text: 'May 2027 reward your consistency with abundance, career breakthroughs, and financial freedom.', category: 'prosperity' },
-  { text: 'Cast Lumos on your biggest goals—2027 is ready to illuminate everything you’ve been preparing for.', category: 'magic' },
-  { text: 'Wishing you Gryffindor heart when stakes are high and Hufflepuff calm when the storm passes.', category: 'courage' },
-  { text: 'May every book you read, every line of code you write, and every risk you take pay off tenfold in 2027.', category: 'wisdom' },
-  { text: 'Here’s to saying yes to adventures that scare you a little and no to anything that dims your spark.', category: 'courage' },
-  { text: 'May abundance find you in health, in friendships, in creativity, and in every endeavor you touch.', category: 'prosperity' },
-  { text: 'Wishing you an enchanted 2027—where your Patronus of joy shines brighter than any challenge.', category: 'magic' },
-  { text: 'May you look back on December 31, 2027 with zero regrets and a heart overflowing with pride.', category: 'gratitude' },
-  { text: 'Smart choices, steady habits, and fearless execution—may that be your winning formula for 2027.', category: 'prosperity' },
-  { text: 'May wisdom guide your decisions, kindness shape your words, and wonder keep your spirit young.', category: 'wisdom' },
-  { text: 'Cheers to new horizons, late-night breakthroughs, and celebrations that echo through the Great Hall!', category: 'magic' },
-  { text: 'Thankful for the lessons of 2026, ready for the triumphs of 2027—may your best days lie ahead.', category: 'gratitude' },
-  { text: 'May your curiosity never fade and your courage never waver throughout this brand-new year.', category: 'courage' },
-  { text: 'Wishing you prosperous ventures, meaningful collaborations, and rewards worthy of your dedication.', category: 'prosperity' },
-  { text: 'May every challenge in 2027 reveal a hidden strength you didn’t know you possessed.', category: 'wisdom' },
-  { text: 'Sending you an Owl Post sealed in gold: may 2027 be your most magical, healthy, and fulfilling year yet!', category: 'gratitude' },
+export const WISH_LIBRARY: LibraryWish[] = [
+  // Family & Home (10)
+  { id: 'fam-1', category: 'family', text: 'Wishing our home endless warmth, healthy mornings, shared meals, and loud laughter all through 2027.' },
+  { id: 'fam-2', category: 'family', text: 'Thank you for being my safest harbor in 2026 — may 2027 return every bit of love you gave tenfold.' },
+  { id: 'fam-3', category: 'family', text: 'May our family table stay full of stories, forgiveness, good health, and joyful celebrations this new year.' },
+  { id: 'fam-4', category: 'family', text: 'Sending heartfelt prayers of safety, peace, and quiet blessings to every member of our family in 2027.' },
+  { id: 'fam-5', category: 'family', text: 'No matter how far life takes us, home is wherever you are. Happy New Year 2027 to my favorite people!' },
+  { id: 'fam-6', category: 'family', text: 'May 2027 bring Mom and Dad restful days, proud smiles, glowing health, and carefree adventures.' },
+  { id: 'fam-7', category: 'family', text: 'To my siblings: thank you for the teasing, the loyalty, and the lifelong bond. Cheers to an epic 2027!' },
+  { id: 'fam-8', category: 'family', text: 'May our walls echo with music, gratitude, and bright news every single season of the coming year.' },
+  { id: 'fam-9', category: 'family', text: 'Grateful for another year together — may 2027 gift us fresh photographs, road trips, and golden memories.' },
+  { id: 'fam-10', category: 'family', text: 'Happy New Year 2027! May kindness lead our words, patience shape our days, and love hold us steady.' },
+
+  // Close Friends (10)
+  { id: 'frd-1', category: 'friends', text: 'Here’s to another year of laughing until we cry, unplanned coffee runs, and showing up when it counts. Happy 2027!' },
+  { id: 'frd-2', category: 'friends', text: 'True friends make ordinary years unforgettable — thank you for making 2026 brighter, and bring on 2027!' },
+  { id: 'frd-3', category: 'friends', text: 'May 2027 bring you bold promotions, passport stamps, great playlists, and zero Monday-morning dread.' },
+  { id: 'frd-4', category: 'friends', text: 'Cheers to the friends who felt like family this year — may every wish on your midnight list come true.' },
+  { id: 'frd-5', category: 'friends', text: 'New year, same unstoppable crew! Let’s make 2027 full of late-night talks and proud milestones.' },
+  { id: 'frd-6', category: 'friends', text: 'Wishing you fewer doubts, bigger dreams, stronger coffee, and adventures we’ll laugh about forever.' },
+  { id: 'frd-7', category: 'friends', text: 'May 2027 surprise you with unexpected wins and remind you every week how deeply valued you are.' },
+  { id: 'frd-8', category: 'friends', text: 'Even when life gets busy, our friendship stays golden. Sending huge hugs and bright wishes for 2027!' },
+  { id: 'frd-9', category: 'friends', text: 'Here’s to forgiving faster, celebrating louder, and turning every wild plan into a real trip in 2027.' },
+  { id: 'frd-10', category: 'friends', text: 'May your 2027 be light on stress, rich in laughter, and overflowing with loyal people who cheer for you.' },
+
+  // Love & Partner (10)
+  { id: 'lov-1', category: 'love', text: 'Every countdown feels magical when I’m holding your hand. Here’s to writing our favorite chapter yet in 2027.' },
+  { id: 'lov-2', category: 'love', text: 'Thank you for turning ordinary evenings into warmth and chaos into calm. Happy New Year, my love.' },
+  { id: 'lov-3', category: 'love', text: 'If I had to choose a million times over, I’d still choose walking into 2027 right beside you.' },
+  { id: 'lov-4', category: 'love', text: 'May our new year be filled with slow Sunday mornings, honest laughter, tight hugs, and dreams built together.' },
+  { id: 'lov-5', category: 'love', text: 'With you, every season feels warmer and every dream feels closer. Cheers to us in 2027!' },
+  { id: 'lov-6', category: 'love', text: 'Here’s to 365 more days of inside jokes, shared desserts, quiet comfort, and falling for you all over again.' },
+  { id: 'lov-7', category: 'love', text: 'You were the brightest part of my 2026 — I can’t wait to see all the magic 2027 holds for us.' },
+  { id: 'lov-8', category: 'love', text: 'May we always protect our kindness, celebrate each other’s wins, and keep choosing love every day.' },
+  { id: 'lov-9', category: 'love', text: 'As fireworks light the midnight sky, my only wish is simple: more life, more adventures, and more time with you.' },
+  { id: 'lov-10', category: 'love', text: 'Happy New Year 2027 to my safest place, my brightest smile, and my greatest adventure.' },
+
+  // Career & Success (10)
+  { id: 'car-1', category: 'career', text: 'May 2027 reward your late nights and quiet grit with remarkable breakthroughs and abundant opportunity.' },
+  { id: 'car-2', category: 'career', text: 'Wishing you bold launches, inspiring teammates, fair rewards, and work that fills you with genuine pride.' },
+  { id: 'car-3', category: 'career', text: 'Step into 2027 knowing your craft matters — keep building, keep shipping, and let excellence speak.' },
+  { id: 'car-4', category: 'career', text: 'May every goal on your desk turn into a checked box and every pitch open a bigger door in 2027.' },
+  { id: 'car-5', category: 'career', text: 'Here’s to smart investments, steady savings, expanding skills, and financial freedom blooming all year.' },
+  { id: 'car-6', category: 'career', text: 'Wishing you mentors who champion your name in rooms you haven’t even entered yet. Happy 2027!' },
+  { id: 'car-7', category: 'career', text: 'May courage beat impostor syndrome and curiosity lead every project you touch this new year.' },
+  { id: 'car-8', category: 'career', text: 'Success isn’t rushed — it’s built daily. May your 2027 habits compound into extraordinary milestones.' },
+  { id: 'car-9', category: 'career', text: 'Cheers to learning faster, thinking bigger, leading with empathy, and owning your wins proudly in 2027.' },
+  { id: 'car-10', category: 'career', text: 'May this year bring rewarding growth, meaningful collaborations, and prosperity built on lasting integrity.' },
+
+  // Wisdom & Peace (10)
+  { id: 'pea-1', category: 'peace', text: 'May 2027 teach you to move gently with yourself, release what you cannot control, and savor what blooms.' },
+  { id: 'pea-2', category: 'peace', text: 'Wishing you deep sleep, unhurried mornings, clear boundaries, and a mind free of yesterday’s noise.' },
+  { id: 'pea-3', category: 'peace', text: 'Peace is the truest wealth — may 2027 surround you with calm spaces, honest hearts, and steady joy.' },
+  { id: 'pea-4', category: 'peace', text: 'Let go of deadlines that steal your breath; you are allowed to grow at the pace of a healthy season.' },
+  { id: 'pea-5', category: 'peace', text: 'May gratitude sharpen your eyes to the quiet blessings already waiting at your doorstep each morning.' },
+  { id: 'pea-6', category: 'peace', text: 'Wishing you courage to say yes to rest, no to burnout, and always to the things that keep you glowing.' },
+  { id: 'pea-7', category: 'peace', text: 'Every storm of 2026 shaped a steadier soul — walk into 2027 proud of how far you have come.' },
+  { id: 'pea-8', category: 'peace', text: 'May curiosity replace worry, compassion soften hard days, and quiet confidence guide every step.' },
+  { id: 'pea-9', category: 'peace', text: 'Health in body, calm in mind, warmth in spirit — may all three flourish abundantly in 2027.' },
+  { id: 'pea-10', category: 'peace', text: 'Here’s to less rushing, deeper listening, longer walks under the stars, and a genuinely peaceful year.' },
+
+  // Wizarding & Magical (10)
+  { id: 'mag-1', category: 'magical', text: 'Sending you an owl post sealed in crimson wax: may 2027 overflow with wonder, courage, and golden luck.' },
+  { id: 'mag-2', category: 'magical', text: 'May your 2027 carry a splash of liquid gold luck, the courage of a lion, and the wisdom of the tallest tower.' },
+  { id: 'mag-3', category: 'magical', text: 'Cast light into every new hallway — 2027 is ready to reveal miracles you never imagined possible.' },
+  { id: 'mag-4', category: 'magical', text: 'Like a bright silver Patronus in winter, may your happiest memories light up every single month ahead.' },
+  { id: 'mag-5', category: 'magical', text: 'May your days shine bright as floating candles in the Great Hall and your nights sparkle with peace.' },
+  { id: 'mag-6', category: 'magical', text: 'Wishing you Platform 9¾ bravery whenever life asks you to trust the leap into something brand new.' },
+  { id: 'mag-7', category: 'magical', text: 'May every door that matters unlock softly for you and every adventure rival the finest tale ever told.' },
+  { id: 'mag-8', category: 'magical', text: 'May Fawkes’ spirit keep you resilient, soaring higher and shining brighter with every fresh sunrise.' },
+  { id: 'mag-9', category: 'magical', text: 'Keep your heart curious, your circle loyal, and your eyes lifted — true magic loves a hopeful soul.' },
+  { id: 'mag-10', category: 'magical', text: 'Mischief managed for 2026 — may 2027 unfold like the most enchanting chapter written just for you!' },
+
+  // Short Toasts & Captions (10)
+  { id: 'tst-1', category: 'toasts', text: 'Cheers to 2027 — brighter days, bolder dreams, and sweeter company!' },
+  { id: 'tst-2', category: 'toasts', text: 'Goodbye 2026 lessons, hello 2027 blessings. Happy New Year!' },
+  { id: 'tst-3', category: 'toasts', text: '365 fresh pages. Write something unforgettable in 2027.' },
+  { id: 'tst-4', category: 'toasts', text: 'May your coffee be strong, your circle be true, and your 2027 shine.' },
+  { id: 'tst-5', category: 'toasts', text: 'Less noise, more joy, bigger leaps. Happy 2027!' },
+  { id: 'tst-6', category: 'toasts', text: 'To health that lasts, laughter that echoes, and dreams that land!' },
+  { id: 'tst-7', category: 'toasts', text: 'Raise your glass to quiet progress and loud celebrations. Cheers!' },
+  { id: 'tst-8', category: 'toasts', text: 'Same heart, sharper focus, wider skies. Welcome, 2027!' },
+  { id: 'tst-9', category: 'toasts', text: 'May the midnight sky remind you how vast your possibilities are.' },
+  { id: 'tst-10', category: 'toasts', text: 'Here’s to a golden, kind, unforgettable New Year 2027!' },
 ];
 
 export interface SortingRule {
@@ -357,53 +245,46 @@ export interface SortingRule {
 
 export const SORTING_RULES: SortingRule[] = [
   {
-    keywords: ['fit', 'gym', 'exercise', 'workout', 'health', 'weight', 'run', 'train', 'marathon', 'muscle', 'yoga'],
+    keywords: ['fit', 'gym', 'exercise', 'workout', 'health', 'weight', 'run', 'train', 'marathon', 'muscle', 'yoga', 'sport'],
     house: 'gryffindor',
-    prophecy:
-      'The Sorting Hat senses fierce physical resolve! Gryffindor claims you—not for one heroic workout, but for showing up on the days your bed feels enchanted.',
-    actionStep: 'Lock in 3 non-negotiable training sessions a week and track every streak.',
+    prophecy: 'The Hat senses fierce resolve! Gryffindor claims your goal — real strength is forged on the mornings you show up anyway.',
+    actionStep: 'Commit to 3 unbreakable sessions a week and celebrate every completed month.',
   },
   {
-    keywords: ['learn', 'study', 'skill', 'course', 'read', 'book', 'code', 'coding', 'ai', 'degree', 'exam', 'build', 'tech'],
+    keywords: ['learn', 'study', 'skill', 'course', 'read', 'book', 'code', 'ai', 'degree', 'exam', 'build', 'tech', 'language'],
     house: 'ravenclaw',
-    prophecy:
-      '“Ah, a mind hungry for mastery!” Ravenclaw welcomes your quest. By December 2027, the skills you practice 30 minutes a day will feel like pure sorcery to others.',
-    actionStep: 'Ship one small real-world project or finish one chapter every single week.',
+    prophecy: '“A mind hungry for mastery!” Ravenclaw welcomes you. Thirty focused minutes a day in 2027 will feel like pure magic by winter.',
+    actionStep: 'Finish one chapter or build one small project every single week.',
   },
   {
     keywords: ['save', 'money', 'financial', 'budget', 'invest', 'debt', 'wealth', 'income', 'salary', 'rich'],
     house: 'slytherin',
-    prophecy:
-      'Shrewd vision and long-term strategy—Slytherin applauds your ambition! Wealth in 2027 isn’t luck; it’s deliberate systems compounding in your favor.',
-    actionStep: 'Automate your savings on payday and review your numbers every Sunday.',
+    prophecy: 'Shrewd vision and steady strategy — Slytherin applauds your ambition. Lasting wealth compounds quietly behind bold discipline.',
+    actionStep: 'Automate your savings the moment you are paid and check progress every Sunday.',
   },
   {
-    keywords: ['career', 'job', 'promotion', 'business', 'work', 'startup', 'company', 'interview', 'freelance', 'linkedin'],
+    keywords: ['career', 'job', 'promotion', 'business', 'work', 'startup', 'company', 'interview', 'freelance', 'lead'],
     house: 'slytherin',
-    prophecy:
-      'The Hat sees unstoppable momentum! Slytherin’s banner rises for your career leap—pair bold outreach with undeniable proof of your craft.',
-    actionStep: 'Showcase your work publicly every month and reach out to two mentors.',
+    prophecy: 'Unstoppable momentum stirs! Slytherin lifts its banner for your leap — pair courageous outreach with undeniable craft.',
+    actionStep: 'Share your work proudly once a month and connect with two mentors.',
   },
   {
-    keywords: ['happy', 'happiness', 'joy', 'positive', 'mental', 'peace', 'calm', 'sleep', 'stress', 'family', 'friend'],
+    keywords: ['happy', 'happiness', 'joy', 'positive', 'mental', 'peace', 'calm', 'sleep', 'stress', 'family', 'friend', 'love'],
     house: 'hufflepuff',
-    prophecy:
-      'Warm, steady, and deeply wise—Hufflepuff embraces your 2027 intention. Protecting your peace is the highest form of everyday magic.',
-    actionStep: 'Guard a 20-minute screen-free ritual every morning and evening.',
+    prophecy: 'Warm, loyal, and deeply wise — Hufflepuff embraces your intention. Guarding your peace is the finest magic of all.',
+    actionStep: 'Keep a 20-minute screen-free morning ritual to ground every day.',
   },
   {
     keywords: ['travel', 'adventure', 'explore', 'trip', 'country', 'mountain', 'flight', 'world'],
     house: 'gryffindor',
-    prophecy:
-      'Restless spirit detected! Gryffindor sends you beyond the horizon—2027 has stamps waiting for your passport and stories waiting for your voice.',
-    actionStep: 'Book one concrete trip on the calendar this month before life fills the dates.',
+    prophecy: 'A restless spirit! Gryffindor sends you toward new horizons — 2027 holds sunlit roads and stories begging to be lived.',
+    actionStep: 'Pick dates for one real trip this month before the calendar fills up.',
   },
   {
-    keywords: ['art', 'music', 'write', 'writing', 'design', 'video', 'create', 'creative', 'youtube', 'paint'],
+    keywords: ['art', 'music', 'write', 'design', 'video', 'create', 'creative', 'paint', 'youtube', 'photo'],
     house: 'ravenclaw',
-    prophecy:
-      'A creator’s spark! Ravenclaw places the silver diadem upon your goal—don’t wait for perfection; publish, iterate, and let your voice echo.',
-    actionStep: 'Publish 12 creative pieces in 2027—one per month, no excuses.',
+    prophecy: 'A creator’s spark! Ravenclaw crowns your quest — publish before perfection and let your voice ring clear.',
+    actionStep: 'Create and share 12 pieces this year — one every month.',
   },
 ];
 
@@ -428,7 +309,7 @@ export function sortResolution(text: string): {
   const house = HOGWARTS_HOUSES[chosen];
   return {
     house,
-    prophecy: `The Sorting Hat deliberates... and calls out "${house.name.toUpperCase()}!" Your 2027 intention carries true magic—break it into weekly spells and watch it unfold.`,
-    actionStep: 'Write down your next 15-minute step and complete it within 24 hours.',
+    prophecy: `The Sorting Hat pauses... and calls out "${house.name.toUpperCase()}!" Your 2027 dream holds genuine spark — turn it into small weekly steps and watch it soar.`,
+    actionStep: 'Take one quiet 15-minute step toward this goal within the next 24 hours.',
   };
 }

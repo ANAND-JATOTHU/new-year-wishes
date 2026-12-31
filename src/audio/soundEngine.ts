@@ -12,8 +12,8 @@ const BASE = import.meta.env.BASE_URL || '/';
 export const PLAYLIST: TrackInfo[] = [
   {
     id: 'wizarding-celesta',
-    title: 'Midnight at the Great Hall (Celesta Waltz)',
-    artist: 'Copyright-Free Original',
+    title: 'Harry Potter Theme (Celesta Waltz)',
+    artist: 'Midnight Orchestra',
     file: `${BASE}audio/wizarding-celesta.mp3`,
   },
   {
@@ -21,12 +21,6 @@ export const PLAYLIST: TrackInfo[] = [
     title: 'New Year Celebration',
     artist: 'Bad Snacks',
     file: `${BASE}audio/new-year-celebration.mp3`,
-  },
-  {
-    id: 'rainy-sundays',
-    title: 'Rainy Sundays',
-    artist: 'The 126ers',
-    file: `${BASE}audio/rainy-sundays.mp3`,
   },
 ];
 

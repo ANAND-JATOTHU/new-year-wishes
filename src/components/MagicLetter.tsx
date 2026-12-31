@@ -237,11 +237,11 @@ export function MagicLetter({ recipientName, house, wishText, onOpen }: MagicLet
             </p>
 
             <div
-              className="mt-6 flex items-center justify-between border-t border-amber-900/25 pt-4 font-letter text-lg text-amber-900 ink-reveal"
+              className="mt-6 flex items-center justify-between gap-2 border-t border-amber-900/25 pt-4 pr-14 sm:pr-16 font-letter text-base sm:text-lg text-amber-900 ink-reveal"
               style={{ animationDelay: '1.05s' }}
             >
               <span>With brightest magic,</span>
-              <span className="flex items-center gap-1 font-semibold">
+              <span className="flex items-center gap-1 font-semibold shrink-0">
                 <Sparkles className="h-4 w-4 text-amber-700" /> Happy 2027
               </span>
             </div>
@@ -249,7 +249,7 @@ export function MagicLetter({ recipientName, house, wishText, onOpen }: MagicLet
             <img
               src={`${BASE}assets/letter/wax-seal.png`}
               alt=""
-              className="pointer-events-none absolute -bottom-3 right-5 h-16 w-16 opacity-85 drop-shadow-md"
+              className="pointer-events-none absolute bottom-2 right-3 h-12 w-12 sm:h-14 sm:w-14 opacity-85 drop-shadow-md"
             />
           </div>
 

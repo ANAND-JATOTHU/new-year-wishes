@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import lottie from 'lottie-web';
 import { toPng } from 'html-to-image';
-import { Download, RotateCcw, Sparkles } from 'lucide-react';
+import { Download, RotateCcw, Share2, Sparkles, Check, Copy } from 'lucide-react';
 import type { HogwartsHouse } from '../data/wishes';
 import { soundEngine } from '../audio/soundEngine';
 
@@ -16,6 +16,8 @@ interface MagicLetterProps {
 
 export function MagicLetter({ recipientName, house, wishText, onOpen }: MagicLetterProps) {
   const [phase, setPhase] = useState<'sealed' | 'opening' | 'opened'>('sealed');
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const owlRef = useRef<HTMLDivElement>(null);
   const letterRef = useRef<HTMLDivElement>(null);
 
@@ -58,6 +60,44 @@ export function MagicLetter({ recipientName, house, wishText, onOpen }: MagicLet
     } catch (e) {
       console.error('Letter export failed:', e);
     }
+  };
+
+  const siteUrl = typeof window !== 'undefined' ? window.location.href.split('#')[0] : '';
+  const shareText = `✨ Dearest ${recipientName || 'Friend'},\n\n“${wishText}”\n\n— House of ${house.name} · Happy New Year 2027!\n${siteUrl}`;
+
+  const handleShare = async () => {
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        if (letterRef.current) {
+          const dataUrl = await toPng(letterRef.current, { pixelRatio: 2 });
+          const blob = await (await fetch(dataUrl)).blob();
+          const file = new File([blob], 'new-year-2027-letter.png', { type: 'image/png' });
+          if (navigator.canShare?.({ files: [file] })) {
+            await navigator.share({
+              title: 'New Year 2027 Letter',
+              text: shareText,
+              files: [file],
+            });
+            return;
+          }
+        }
+        await navigator.share({
+          title: 'New Year 2027 Letter',
+          text: shareText,
+          url: siteUrl,
+        });
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError') return;
+      }
+    }
+    setShareOpen((v) => !v);
+  };
+
+  const handleCopyShare = () => {
+    navigator.clipboard?.writeText(shareText).catch(() => {});
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
   };
 
   return (
@@ -224,6 +264,14 @@ export function MagicLetter({ recipientName, house, wishText, onOpen }: MagicLet
             </button>
             <button
               type="button"
+              onClick={handleShare}
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-500/20 px-5 py-2.5 text-xs font-semibold text-emerald-100 shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-emerald-500/35 cursor-pointer"
+            >
+              <Share2 className="h-4 w-4 text-emerald-300" />
+              <span>Share Letter</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setPhase('sealed')}
               className="inline-flex items-center gap-2 rounded-full border border-amber-300/45 bg-black/45 px-5 py-2.5 text-xs font-medium text-amber-100 backdrop-blur-md transition hover:bg-amber-500/25 cursor-pointer"
             >
@@ -231,6 +279,43 @@ export function MagicLetter({ recipientName, house, wishText, onOpen }: MagicLet
               <span>Close &amp; Reseal</span>
             </button>
           </div>
+
+          {shareOpen && (
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-amber-300/30 bg-black/60 px-4 py-3 backdrop-blur-md">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-emerald-600/80 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-emerald-500 transition"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={`https://t.me/share/url?url=${encodeURIComponent(siteUrl)}&text=${encodeURIComponent(shareText)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-sky-600/80 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-sky-500 transition"
+              >
+                Telegram
+              </a>
+              <a
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-slate-700 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-slate-600 transition"
+              >
+                X / Twitter
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyShare}
+                className="inline-flex items-center gap-1 rounded-full border border-amber-300/35 px-3.5 py-1.5 text-xs text-amber-100 hover:bg-amber-400/20 transition cursor-pointer"
+              >
+                {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
+                <span>{copied ? 'Copied!' : 'Copy Text'}</span>
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

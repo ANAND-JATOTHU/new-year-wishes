@@ -1,0 +1,23 @@
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Ignore backup files
+*~
+*.bak
+*.tmp
+
+# Ignore logs
+*.log
+
+# Node modules (if you ever add npm packages)
+node_modules/
+dist/
+
+# Ignore the brain artifacts directory if accidentally included
+.gemini/

@@ -1,0 +1,39 @@
+{
+  "name": "new-year-wishes",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Immersive Harry Potter & Wizarding World 2027 New Year Celebration with Three.js 3D Great Hall, Sorting Ceremony, Bloom, Reflections, Motion Blur, and Howler.js Audio.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "deploy": "gh-pages -d dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ANAND-JATOTHU/new-year-wishes.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "gsap": "^3.14.2",
+    "howler": "^2.2.4",
+    "html-to-image": "^1.11.13",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/howler": "^2.2.12",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.175.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "gh-pages": "^6.3.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  }
+}

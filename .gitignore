@@ -31,5 +31,6 @@ coverage/
 .eslintcache
 *.tsbuildinfo
 
-# Agent artifacts directory
+# Agent artifacts & video output directories
 .gemini/
+brag-output/

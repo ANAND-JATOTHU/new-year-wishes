@@ -7,9 +7,10 @@ interface FXControlPanelProps {
   onChange: (next: SceneFXSettings) => void;
   onSummonWizard: () => void;
   onCastFireworks: () => void;
+  onPlayFinale: () => void;
 }
 
-export function FXControlPanel({ fx, onChange, onSummonWizard, onCastFireworks }: FXControlPanelProps) {
+export function FXControlPanel({ fx, onChange, onSummonWizard, onCastFireworks, onPlayFinale }: FXControlPanelProps) {
   const [open, setOpen] = useState(false);
 
   const toggle = (key: keyof Omit<SceneFXSettings, 'houseGlowHex'>) => {
@@ -62,6 +63,13 @@ export function FXControlPanel({ fx, onChange, onSummonWizard, onCastFireworks }
               className="flex items-center justify-center gap-1 rounded-lg bg-sky-500/20 px-2.5 py-1.5 text-[11px] font-medium text-sky-200 hover:bg-sky-500/35 transition cursor-pointer"
             >
               <Flame className="h-3 w-3" /> Fireworks
+            </button>
+            <button
+              type="button"
+              onClick={onPlayFinale}
+              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-amber-500/35 to-yellow-500/25 px-2.5 py-1.5 text-[11px] font-semibold text-amber-100 hover:from-amber-500/50 transition cursor-pointer"
+            >
+              <Sparkles className="h-3 w-3" /> Play Castle Midnight Finale
             </button>
           </div>
         </div>

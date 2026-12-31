@@ -66,6 +66,9 @@ export default function App() {
   const [burstTrigger, setBurstTrigger] = useState(0);
   const [wizardTrigger, setWizardTrigger] = useState(0);
   const [fireworkTrigger, setFireworkTrigger] = useState(0);
+  const [finaleTrigger, setFinaleTrigger] = useState(0);
+  const [finaleActive, setFinaleActive] = useState(false);
+  const midnightTriggeredRef = useRef(false);
 
   // Rotating 3-pillar cards
   const [pillarIdx, setPillarIdx] = useState({ beginnings: 0, adventures: 0, dreams: 0 });
@@ -101,6 +104,30 @@ export default function App() {
   const scrollCardRef = useRef<HTMLDivElement>(null);
 
   const countdown = useCountdown();
+
+  const playMidnightFinale = () => {
+    soundEngine.playLumosSpell();
+    setTimeout(() => soundEngine.playSortingChime(), 500);
+    setFinaleTrigger((n) => n + 1);
+    setFireworkTrigger((n) => n + 1);
+    setTimeout(() => setFireworkTrigger((n) => n + 1), 2200);
+    setTimeout(() => setFireworkTrigger((n) => n + 1), 4500);
+  };
+
+  // Auto-trigger Hogwarts Midnight Finale at 12:00 AM
+  useEffect(() => {
+    if (
+      entered &&
+      !midnightTriggeredRef.current &&
+      countdown.days === 0 &&
+      countdown.hours === 0 &&
+      countdown.minutes === 0 &&
+      countdown.seconds <= 1
+    ) {
+      midnightTriggeredRef.current = true;
+      playMidnightFinale();
+    }
+  }, [entered, countdown]);
 
   // Preloader progress
   useEffect(() => {
@@ -185,7 +212,24 @@ export default function App() {
   return (
     <div className="relative min-h-screen overflow-x-hidden text-amber-50">
       {/* 3D Great Hall WebGL Scene */}
-      <GreatHallScene fx={fx} burstTrigger={burstTrigger} wizardTrigger={wizardTrigger} />
+      <GreatHallScene
+        fx={fx}
+        burstTrigger={burstTrigger}
+        wizardTrigger={wizardTrigger}
+        finaleTrigger={finaleTrigger}
+        onFinaleStateChange={setFinaleActive}
+      />
+
+      {/* Cinematic Finale Overlay Banner */}
+      {finaleActive && (
+        <div className="fixed inset-x-0 top-20 z-30 flex justify-center pointer-events-none px-4">
+          <div className="rounded-full border border-amber-300/50 bg-[#040611]/70 px-6 py-2.5 text-center backdrop-blur-md shadow-[0_0_35px_rgba(212,175,55,0.4)]">
+            <p className="font-wizarding text-sm sm:text-lg text-gold-shimmer">
+              ✨ Happy New Year 2027 — Hogwarts Midnight Finale ✨
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* 2D Wand Sparkle Trail + Interactive Fireworks */}
       <MagicOverlayCanvas
@@ -242,10 +286,15 @@ export default function App() {
         onChange={setFx}
         onSummonWizard={() => setWizardTrigger((n) => n + 1)}
         onCastFireworks={() => triggerFullCelebration()}
+        onPlayFinale={playMidnightFinale}
       />
 
       {/* Main Content */}
-      <main className="relative z-10 mx-auto flex max-w-6xl flex-col gap-24 px-4 pb-24 pt-20 sm:px-6">
+      <main
+        className={`relative z-10 mx-auto flex max-w-6xl flex-col gap-24 px-4 pb-24 pt-20 sm:px-6 transition-opacity duration-700 ${
+          finaleActive ? 'opacity-10 pointer-events-none' : 'opacity-100'
+        }`}
+      >
         {/* 1. HERO SECTION */}
         <section className="flex min-h-[82vh] flex-col items-center justify-center text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-[#0b0e1d]/75 px-4 py-1.5 text-xs uppercase tracking-[0.22em] text-amber-300 backdrop-blur-md">
@@ -287,6 +336,14 @@ export default function App() {
             >
               <Wand2 className="h-4 w-4 text-amber-300" />
               <span>Summon Flying Wizard</span>
+            </button>
+            <button
+              type="button"
+              onClick={playMidnightFinale}
+              className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-950/60 px-6 py-3 text-sm font-medium text-sky-200 backdrop-blur-md transition hover:bg-sky-500/25 cursor-pointer"
+            >
+              <Sparkles className="h-4 w-4 text-sky-300" />
+              <span>Play Hogwarts Midnight Finale</span>
             </button>
           </div>
         </section>
@@ -569,14 +626,24 @@ export default function App() {
 
         {/* 6. MISCHIEF MANAGED FINALE & FOOTER */}
         <footer className="flex flex-col items-center gap-4 text-center pt-4">
-          <button
-            type="button"
-            onClick={() => triggerFullCelebration()}
-            className="inline-flex items-center gap-2 rounded-full border border-amber-300/50 bg-gradient-to-r from-red-900/50 via-amber-700/40 to-sky-900/50 px-7 py-3 font-wizarding text-sm text-amber-100 shadow-[0_0_30px_rgba(212,175,55,0.3)] transition hover:scale-105 cursor-pointer"
-          >
-            <Flame className="h-4 w-4 text-amber-300" />
-            <span>Mischief Managed — Launch Finale Fireworks</span>
-          </button>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={playMidnightFinale}
+              className="inline-flex items-center gap-2 rounded-full border border-sky-300/50 bg-sky-950/60 px-6 py-3 font-wizarding text-xs sm:text-sm text-sky-100 shadow-[0_0_25px_rgba(56,189,248,0.3)] transition hover:scale-105 cursor-pointer"
+            >
+              <Sparkles className="h-4 w-4 text-sky-300" />
+              <span>Replay Hogwarts Midnight Finale</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => triggerFullCelebration()}
+              className="inline-flex items-center gap-2 rounded-full border border-amber-300/50 bg-gradient-to-r from-red-900/50 via-amber-700/40 to-sky-900/50 px-7 py-3 font-wizarding text-xs sm:text-sm text-amber-100 shadow-[0_0_30px_rgba(212,175,55,0.3)] transition hover:scale-105 cursor-pointer"
+            >
+              <Flame className="h-4 w-4 text-amber-300" />
+              <span>Mischief Managed — Launch Finale Fireworks</span>
+            </button>
+          </div>
           <p className="text-xs text-amber-200/55">
             Built with Three.js (Bloom, Reflections, Motion Blur, Color Grading), GSAP, Howler.js &amp; React 19
           </p>

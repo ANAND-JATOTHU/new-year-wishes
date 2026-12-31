@@ -17,6 +17,7 @@ import { SortingHat3D } from './components/SortingHat3D';
 import { FlyingWizard } from './components/FlyingWizard';
 import { MagicLetter } from './components/MagicLetter';
 import { MidnightFinale } from './components/MidnightFinale';
+import { CountdownClockOverlay } from './components/CountdownClockOverlay';
 import { ResolutionSection } from './components/ResolutionSection';
 import { MakeYourWishSection } from './components/MakeYourWishSection';
 import { MagicOverlayCanvas } from './components/MagicOverlayCanvas';
@@ -36,21 +37,42 @@ import {
 const BASE = import.meta.env.BASE_URL || '/';
 
 function useCountdown() {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, targetYear: 2027, isEve: false });
+  // Pin target year on mount so diff cleanly hits 0 at midnight instead of jumping to next year
+  const pinnedTargetRef = useRef<{ year: number; ts: number } | null>(null);
+  if (!pinnedTargetRef.current) {
+    const now = new Date();
+    const isNewYearsMorning = now.getMonth() === 0 && now.getDate() === 1 && now.getHours() === 0 && now.getMinutes() < 15;
+    const year = isNewYearsMorning ? now.getFullYear() : now.getFullYear() + 1;
+    pinnedTargetRef.current = { year, ts: new Date(year, 0, 1, 0, 0, 0).getTime() };
+  }
+
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+    diffMs: Math.max(0, pinnedTargetRef.current.ts - Date.now()),
+    targetYear: pinnedTargetRef.current.year,
+    isEve: false,
+    isMidnightWindow: false,
+  });
 
   useEffect(() => {
     const update = () => {
+      const target = pinnedTargetRef.current!;
       const now = new Date();
-      const targetYear = now.getFullYear() + 1;
-      const target = new Date(targetYear, 0, 1, 0, 0, 0);
-      const diff = Math.max(0, target.getTime() - now.getTime());
+      const diff = Math.max(0, target.ts - now.getTime());
+      const isMidnightWindow =
+        diff === 0 || (now.getMonth() === 0 && now.getDate() === 1 && now.getHours() === 0 && now.getMinutes() < 10);
       setTimeLeft({
         days: Math.floor(diff / (1000 * 60 * 60 * 24)),
         hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
         minutes: Math.floor((diff / (1000 * 60)) % 60),
         seconds: Math.floor((diff / 1000) % 60),
-        targetYear,
+        diffMs: diff,
+        targetYear: target.year,
         isEve: diff < 24 * 60 * 60 * 1000,
+        isMidnightWindow,
       });
     };
     update();
@@ -67,6 +89,7 @@ export default function App() {
   const [wizardTrigger, setWizardTrigger] = useState(0);
   const [fireworkTrigger, setFireworkTrigger] = useState(0);
   const [finaleActive, setFinaleActive] = useState(false);
+  const [clockOpen, setClockOpen] = useState(false);
   const midnightTriggeredRef = useRef(false);
 
   // Rotating 45 blessings
@@ -134,19 +157,15 @@ export default function App() {
     soundEngine.playLumosSpell();
   };
 
+  // Auto-trigger continuous Midnight Celebration at 12:00 AM (even if still on Entrance Gate)
   useEffect(() => {
-    if (
-      entered &&
-      !midnightTriggeredRef.current &&
-      countdown.days === 0 &&
-      countdown.hours === 0 &&
-      countdown.minutes === 0 &&
-      countdown.seconds <= 1
-    ) {
+    if (!midnightTriggeredRef.current && countdown.isMidnightWindow) {
       midnightTriggeredRef.current = true;
+      setEntered(true);
+      setClockOpen(false);
       playMidnightFinale();
     }
-  }, [entered, countdown]);
+  }, [countdown.isMidnightWindow]);
 
   const handleEnter = () => {
     setEntered(true);
@@ -243,6 +262,18 @@ export default function App() {
       {/* GRAND MIDNIGHT CELEBRATION (Dense fireworks, sky lanterns, confetti, magic circle, phoenix) */}
       <MidnightFinale active={finaleActive} onClose={() => setFinaleActive(false)} />
 
+      {/* FULL-SCREEN LIVE COUNTDOWN CLOCK -> shrinks to mini corner clock & fireworks at 12 */}
+      <CountdownClockOverlay
+        open={clockOpen}
+        targetYear={countdown.targetYear}
+        realDiffMs={countdown.diffMs}
+        onClose={() => setClockOpen(false)}
+        onMidnightHit={() => {
+          setClockOpen(false);
+          playMidnightFinale();
+        }}
+      />
+
       {/* SECTION 1 — HERO (Great Hall Midnight clearly visible!) */}
       <section
         className="relative flex min-h-screen flex-col items-center justify-center px-5 py-24 text-center overflow-hidden"
@@ -334,6 +365,15 @@ export default function App() {
               </div>
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setClockOpen(true)}
+            className="mt-7 inline-flex items-center gap-2 rounded-full border border-amber-300/50 bg-amber-500/20 px-6 py-2.5 text-sm font-medium text-amber-100 backdrop-blur-md transition hover:scale-105 hover:bg-amber-500/35 cursor-pointer"
+          >
+            <Clock className="h-4 w-4 text-amber-300" />
+            <span>Open Countdown Clock</span>
+          </button>
         </div>
       </section>
 

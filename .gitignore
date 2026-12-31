@@ -1,23 +1,35 @@
-# Ignore system files
+# System & OS files
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Ignore IDE files
+# IDE & Editor files
 .vscode/
 .idea/
 *.sublime-*
+*.swp
+*.swo
 
-# Ignore backup files
+# Backup, temp & scratch files
 *~
 *.bak
 *.tmp
+scratch/
 
-# Ignore logs
+# Logs & local environment
 *.log
+npm-debug.log*
+.env
+.env.*
+*.local
 
-# Node modules (if you ever add npm packages)
+# Dependencies & build outputs
 node_modules/
 dist/
+dist-ssr/
+coverage/
+.eslintcache
+*.tsbuildinfo
 
-# Ignore the brain artifacts directory if accidentally included
+# Agent artifacts directory
 .gemini/

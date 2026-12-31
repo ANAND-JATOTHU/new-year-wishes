@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Fireworks } from 'fireworks-js';
 import confetti from 'canvas-confetti';
-import { Sparkles, Flame } from 'lucide-react';
+import { Sparkles, Flame, Clock } from 'lucide-react';
 
 const BASE = import.meta.env.BASE_URL || '/';
 
@@ -13,6 +13,15 @@ interface MidnightFinaleProps {
 export function MidnightFinale({ active, onClose }: MidnightFinaleProps) {
   const fwContainerRef = useRef<HTMLDivElement>(null);
   const fwInstanceRef = useRef<Fireworks | null>(null);
+  const [liveClock, setLiveClock] = useState(() => new Date().toLocaleTimeString());
+
+  useEffect(() => {
+    if (!active) return;
+    const id = window.setInterval(() => {
+      setLiveClock(new Date().toLocaleTimeString());
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [active]);
 
   // Precompute 18 rising sky lanterns with varied horizontal positions, sizes & timings
   const lanterns = useMemo(
@@ -120,6 +129,13 @@ export function MidnightFinale({ active, onClose }: MidnightFinaleProps) {
         backgroundPosition: 'center',
       }}
     >
+      {/* Compact corner clock badge after midnight strike */}
+      <div className="fixed top-4 left-4 z-30 flex items-center gap-2 rounded-full border border-amber-300/50 bg-[#0b0d19]/75 px-3.5 py-1.5 text-xs text-amber-100 shadow-lg backdrop-blur-md">
+        <Clock className="h-3.5 w-3.5 text-amber-300" />
+        <span className="font-wizarding tracking-wide text-amber-200 tabular-nums">{liveClock}</span>
+        <span className="text-[10px] text-amber-300/80">• 2027</span>
+      </div>
+
       {/* Shooting stars */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <span

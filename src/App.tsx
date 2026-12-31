@@ -312,14 +312,6 @@ export default function App() {
             </a>
             <button
               type="button"
-              onClick={() => setWizardTrigger((n) => n + 1)}
-              className="inline-flex items-center gap-2 rounded-full border border-amber-300/55 bg-black/50 px-6 py-3 text-sm font-medium text-amber-100 backdrop-blur-md transition hover:bg-amber-500/25 cursor-pointer"
-            >
-              <Wand2 className="h-4 w-4 text-amber-300" />
-              <span>Send the Wizard</span>
-            </button>
-            <button
-              type="button"
               onClick={playMidnightFinale}
               className="inline-flex items-center gap-2 rounded-full border border-sky-300/55 bg-sky-950/60 px-6 py-3 text-sm font-medium text-sky-100 backdrop-blur-md transition hover:bg-sky-500/30 cursor-pointer"
             >

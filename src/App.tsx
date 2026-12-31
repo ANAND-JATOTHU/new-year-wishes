@@ -17,6 +17,8 @@ import { SortingHat3D } from './components/SortingHat3D';
 import { FlyingWizard } from './components/FlyingWizard';
 import { MagicLetter } from './components/MagicLetter';
 import { MidnightFinale } from './components/MidnightFinale';
+import { ResolutionSection } from './components/ResolutionSection';
+import { MakeYourWishSection } from './components/MakeYourWishSection';
 import { MagicOverlayCanvas } from './components/MagicOverlayCanvas';
 import { AudioPlayerBar } from './components/AudioPlayerBar';
 import { soundEngine } from './audio/soundEngine';
@@ -393,6 +395,15 @@ export default function App() {
         </div>
       </section>
 
+      {/* NEW SECTION — WHAT'S YOUR 2027 RESOLUTION? */}
+      <ResolutionSection
+        onSpark={() => setFireworkTrigger((n) => n + 1)}
+        onSendToSorting={(goal) => {
+          setResolutionText(goal);
+          document.getElementById('sorting')?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
+
       {/* SECTION 4 — THE SORTING CEREMONY (Potions/Library Backdrop + REAL 3D Sorting Hat!) */}
       <section
         id="sorting"
@@ -472,6 +483,16 @@ export default function App() {
           )}
         </div>
       </section>
+
+      {/* NEW SECTION — MAKE YOUR WISH */}
+      <MakeYourWishSection
+        onSpark={() => setFireworkTrigger((n) => n + 1)}
+        onSealInLetter={(n, w) => {
+          setLetterName(n);
+          setLetterWish(w);
+          document.getElementById('letter')?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
 
       {/* SECTION 5 — ANIMATED OWL POST MAGIC LETTER */}
       <section

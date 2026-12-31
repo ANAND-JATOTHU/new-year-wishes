@@ -313,3 +313,104 @@ export function sortResolution(text: string): {
     actionStep: 'Take one quiet 15-minute step toward this goal within the next 24 hours.',
   };
 }
+
+export interface MotivationTemplate {
+  keywords: string[];
+  responses: string[];
+}
+
+export const MOTIVATION_TEMPLATES: MotivationTemplate[] = [
+  {
+    keywords: ['fit', 'gym', 'exercise', 'workout', 'health', 'weight', 'run', 'train', 'marathon', 'muscle', 'yoga', 'walk'],
+    responses: [
+      'Your fitness journey starts with a single step! Consistency beats perfection every single time — you have got this in 2027.',
+      'Every champion was once a beginner! Start small, stay steady, and watch your strength grow brighter every week.',
+      'Your body is capable of remarkable things! Celebrate every workout, every walk, and every healthy choice along the way.',
+    ],
+  },
+  {
+    keywords: ['learn', 'study', 'skill', 'course', 'read', 'book', 'code', 'coding', 'ai', 'degree', 'exam', 'build', 'tech'],
+    responses: [
+      'Knowledge is quiet magic! Stay curious, stay hungry, and 2027 will open doors you never knew existed.',
+      'Investing in your mind always pays the finest dividends. Give your craft thirty focused minutes a day and watch it flourish.',
+      'Embrace the hard chapters — that is exactly where mastery happens. Keep building, keep reading, keep growing!',
+    ],
+  },
+  {
+    keywords: ['save', 'money', 'financial', 'budget', 'invest', 'debt', 'wealth', 'income', 'salary', 'rich'],
+    responses: [
+      'Financial freedom begins with one intentional decision today. Small steady savings compound into big wins across 2027!',
+      'Track kindly, save wisely, invest patiently. Every mindful step builds a calmer, brighter future.',
+      'You are writing a stronger financial chapter — stay focused on long-term progress over quick noise.',
+    ],
+  },
+  {
+    keywords: ['career', 'job', 'promotion', 'business', 'work', 'startup', 'company', 'interview', 'freelance', 'lead'],
+    responses: [
+      'Your breakthrough is closer than it feels! Deliver excellence, share your work boldly, and trust your momentum.',
+      'Great careers are built on courage and craft. Take smart risks, learn quickly, and step into bigger rooms in 2027.',
+      'Opportunities love prepared hands — keep showing up with heart, integrity, and unmistakable skill.',
+    ],
+  },
+  {
+    keywords: ['happy', 'happiness', 'joy', 'positive', 'mental', 'peace', 'calm', 'sleep', 'stress', 'mind'],
+    responses: [
+      'Your peace of mind is priceless! Practice small moments of gratitude daily and protect your energy fiercely in 2027.',
+      'Happiness grows when you slow down enough to notice it. Choose kindness toward yourself on every hard morning.',
+      'Rest is not laziness — it is fuel for a brighter year. Set gentle boundaries and nurture what keeps you glowing.',
+    ],
+  },
+  {
+    keywords: ['travel', 'adventure', 'explore', 'trip', 'country', 'mountain', 'flight', 'world'],
+    responses: [
+      'The map is wide open! Book the trip, pack lightly, and collect stories in 2027 that will warm you for decades.',
+      'New skylines change how we see ourselves — say yes to the journey waiting beyond your comfort zone!',
+      'Here is to stamped passports, scenic detours, and breathtaking sunrises all through 2027.',
+    ],
+  },
+  {
+    keywords: ['art', 'music', 'write', 'design', 'video', 'create', 'creative', 'paint', 'photo', 'youtube'],
+    responses: [
+      'The world needs what only you can create! Publish before perfection and let your creativity breathe in 2027.',
+      'Every masterpiece began as a messy first draft. Keep showing up to your blank page — magic meets momentum.',
+      'Create generously, learn out loud, and enjoy watching your voice sharpen month after month.',
+    ],
+  },
+  {
+    keywords: ['family', 'friend', 'love', 'partner', 'relationship', 'kind', 'parents'],
+    responses: [
+      'Deep connections make every year richer! Call often, listen closely, and tell the people you love how much they mean to you.',
+      'Love grows in quiet consistency — shared meals, honest talks, and showing up when it truly matters.',
+      'May 2027 deepen every bond that fills your heart and surround you with steady warmth.',
+    ],
+  },
+];
+
+export function generateMotivation(resolution: string): string {
+  const lower = resolution.toLowerCase();
+  for (const tpl of MOTIVATION_TEMPLATES) {
+    if (tpl.keywords.some((kw) => lower.includes(kw))) {
+      return tpl.responses[Math.floor(Math.random() * tpl.responses.length)];
+    }
+  }
+  const fallback = [
+    'Powerful intention! Break it into small weekly steps, stay steady, and watch 2027 surprise you.',
+    'Inspiring goal! Quiet consistency turns big dreams into proud reality — keep going!',
+    'You already have what it takes. Trust your pace, celebrate small wins, and shine all through 2027!',
+  ];
+  return fallback[Math.floor(Math.random() * fallback.length)];
+}
+
+export const QUICK_WISH_HEADLINE = 'May 2027 be filled with moments that take your breath away!';
+
+export function generatePersonalWish(name: string): string {
+  const clean = name.trim() || 'Friend';
+  const templates = [
+    `Happy New Year 2027, ${clean}! May every morning bring fresh hope, quiet peace, and reasons to smile.`,
+    `Wishing you a golden 2027, ${clean} — filled with breathtaking moments, brave leaps, and dreams fulfilled!`,
+    `May 2027 open extraordinary doors for you, ${clean}, surrounded by loyal friends, great health, and endless laughter.`,
+    `Here is to your brightest chapter yet, ${clean}! May courage, warmth, and wonderful surprises follow you all year.`,
+    `Sending heartfelt blessings for 2027, ${clean} — may your hard work blossom and your heart always feel at home.`,
+  ];
+  return templates[Math.floor(Math.random() * templates.length)];
+}
